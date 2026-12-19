@@ -2,6 +2,12 @@
 
 An unstyled, copy-and-paste Table of Contents for in-page navigation in React 19 projects. Made to be used alongside [Base UI](https://base-ui.com).
 
+Paste this into your agent:
+
+```text
+Read https://raw.githubusercontent.com/gilsmt/base-ui-toc/master/skills/toc/SKILL.md and follow it. Add this unstyled Table of Contents to this project: copy the component file it points to, wire it into the page I name (or the most obvious article/docs page), and adapt it to this codebase's standards, patterns, and styling system reasonably and safely, without changing its behavior unasked.
+```
+
 [Try it in the playground](https://base-ui-toc-playground.vercel.app)
 
 ## 1. Dependencies
