@@ -24,7 +24,7 @@ pnpm add @base-ui/react @base-ui/utils
 bun add @base-ui/react @base-ui/utils
 ```
 
-### 2. Copy the file into your project
+## 2. Copy the file into your project
 
 [src/table-of-contents.tsx](./src/table-of-contents.tsx). Copy it into your repository, read it, and change it to match your team's standards and goals.
 

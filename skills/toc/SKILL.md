@@ -18,7 +18,7 @@ Don't rebuild the project's navigation or restyle the docs unasked. Start small,
 
 ## The loop (each pass)
 
-1. **Read the project first.** Its package manager (lockfile), React version, framework (plain Vite/Next/etc.), where shared components and styles live, what its neighbours import, and how it names files. You'll add the TOC *inside* that setup, not next to it.
+1. **Read the project first.** Its package manager (lockfile), React version, framework (plain Vite/Next/etc.), where shared components and styles live, what its neighbours import, and how it names files. You'll add the TOC _inside_ that setup, not next to it.
 2. **Pick one page, one lane, one surface** (table below) — and check the target headings actually have IDs before you write any JSX.
 3. **Install** only what's missing: `@base-ui/react` and `@base-ui/utils` with the project's package manager. React 19 is a peer dependency. Don't switch managers or add a second lockfile.
 4. **Get the file** (below) into the project's component directory, following its naming and location conventions.
@@ -31,14 +31,14 @@ Don't rebuild the project's navigation or restyle the docs unasked. Start small,
 
 `TocRoot` takes exactly one lane; passing both or neither throws. One root tracks one surface.
 
-| Situation | Lane | Notes |
-|---|---|---|
-| Headings already in the DOM with IDs; the page wants its `h2`–`h6` discovered | `headings` + `useTocHeadings(scope)` | Discovery runs in a layout effect (one snapshot per scope identity), never in render; the caller's callback ref hands the scope to state |
-| Heading data is known ahead of the DOM (MDX/CMS/build-time list) | `headings` with your own data | Server and first client render then match; `discoverHeadings` is still available for explicit re-discovery later |
-| Targets aren't headings, or you hand-pick the order/subset, or you want a nested list | `targetIds` | You own discovery/grouping: `discoverHeadings` + `groupHeadings`, plain `TocList`/`TocItem` children, nested lists authored by you |
-| The page scrolls the document | omit `scrollElement` | The viewport is the surface |
-| An inner element scrolls the content | `scrollElement={el}` | Targets must be descendants of that element (not the element itself); same document only |
-| Tracking must pause for a subtree/state | `scrollElement={null}` | Deactivates tracking (`currentId` is `null`); not a fallback to the viewport |
+| Situation                                                                             | Lane                                 | Notes                                                                                                                                    |
+| ------------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Headings already in the DOM with IDs; the page wants its `h2`–`h6` discovered         | `headings` + `useTocHeadings(scope)` | Discovery runs in a layout effect (one snapshot per scope identity), never in render; the caller's callback ref hands the scope to state |
+| Heading data is known ahead of the DOM (MDX/CMS/build-time list)                      | `headings` with your own data        | Server and first client render then match; `discoverHeadings` is still available for explicit re-discovery later                         |
+| Targets aren't headings, or you hand-pick the order/subset, or you want a nested list | `targetIds`                          | You own discovery/grouping: `discoverHeadings` + `groupHeadings`, plain `TocList`/`TocItem` children, nested lists authored by you       |
+| The page scrolls the document                                                         | omit `scrollElement`                 | The viewport is the surface                                                                                                              |
+| An inner element scrolls the content                                                  | `scrollElement={el}`                 | Targets must be descendants of that element (not the element itself); same document only                                                 |
+| Tracking must pause for a subtree/state                                               | `scrollElement={null}`               | Deactivates tracking (`currentId` is `null`); not a fallback to the viewport                                                             |
 
 Heading titles come from the heading text (nested `hidden`/`aria-hidden` subtrees, `script` and `style` stripped, whitespace collapsed). A heading with no valid ID, a duplicate ID, or no text is skipped with a development warning — discovery never invents IDs, so missing IDs are a content/authoring prerequisite, not something to patch around at runtime.
 
@@ -117,14 +117,14 @@ export function ArticlePage() {
                                 paddingInlineStart: (entry.level - 2) * 12,
                             }}
                         >
-                            <TocLink targetId={entry.id}>
-                                {entry.title}
-                            </TocLink>
+                            <TocLink targetId={entry.id}>{entry.title}</TocLink>
                         </TocItem>
                     )}
                 </TocList>
             </TocRoot>
-            <article ref={setArticle}>{/* content with id'd headings */}</article>
+            <article ref={setArticle}>
+                {/* content with id'd headings */}
+            </article>
         </>
     );
 }
@@ -141,7 +141,11 @@ Style only what the component leaves to you, in the project's stylesheet idiom:
 .toc-indicator {
     background: currentColor;
     border-radius: 9999px;
-    transition: top 160ms ease, left 160ms ease, width 160ms ease, height 160ms ease;
+    transition:
+        top 160ms ease,
+        left 160ms ease,
+        width 160ms ease,
+        height 160ms ease;
 }
 .toc-root a {
     position: relative;
