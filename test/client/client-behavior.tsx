@@ -917,7 +917,8 @@ describe("TocIndicator", () => {
 
                 observer = TestResizeObserver.instances[0];
                 expect(observer).toBeDefined();
-                if (observer === undefined) throw new Error("Observer missing.");
+                if (observer === undefined)
+                    throw new Error("Observer missing.");
                 const initialObserveCalls = observer.observeCalls;
 
                 headingTops.set("scope", -10);

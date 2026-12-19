@@ -54,8 +54,8 @@
         "resolveJsonModule": true,
         "resolvePackageJsonExports": true,
         "preserveWatchOutput": true,
-        "incremental": true,
+        "incremental": true
     },
     "include": ["src", "test"],
-    "exclude": ["node_modules", "playground", "dist"],
+    "exclude": ["node_modules", "playground", "dist"]
 }

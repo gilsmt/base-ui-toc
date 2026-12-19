@@ -1,64 +1,64 @@
 /* Element scroller mode: the fixed-height box scrolls, the page does not. */
 
 .pg-scroll {
-  display: grid;
-  grid-template-columns: 16rem minmax(0, 1fr);
-  gap: 2rem;
-  align-items: start;
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
 }
 
 .pg-scroll-sidebar {
-  position: sticky;
-  top: var(--pg-header-height);
+    position: sticky;
+    top: var(--pg-header-height);
 }
 
 .pg-scroll-view {
-  height: 22rem;
-  overflow: auto;
-  background: var(--pg-surface);
-  border: 1px solid var(--pg-border);
-  border-radius: 0.5rem;
-  padding: 1rem 1.5rem 2.5rem;
+    height: 22rem;
+    overflow: auto;
+    background: var(--pg-surface);
+    border: 1px solid var(--pg-border);
+    border-radius: 0.5rem;
+    padding: 1rem 1.5rem 2.5rem;
 }
 
 .pg-scroll-section h2 {
-  margin: 1.5rem 0 0.5rem;
-  font-size: 1.25rem;
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.25rem;
 }
 
 .pg-scroll-section h3 {
-  margin: 1.25rem 0 0.5rem;
-  font-size: 1rem;
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1rem;
 }
 
 .pg-scroll-section h4 {
-  margin: 1.25rem 0 0.5rem;
-  font-size: 0.925rem;
+    margin: 1.25rem 0 0.5rem;
+    font-size: 0.925rem;
 }
 
 .pg-scroll-section:hover {
-  outline: 1px dashed var(--pg-border);
-  outline-offset: 4px;
+    outline: 1px dashed var(--pg-border);
+    outline-offset: 4px;
 }
 
 .pg-scroll-section {
-  padding: 0.25rem 0.75rem 1.75rem;
-  border-bottom: 1px solid var(--pg-border);
+    padding: 0.25rem 0.75rem 1.75rem;
+    border-bottom: 1px solid var(--pg-border);
 }
 
 .pg-scroll-section p {
-  margin: 0.25rem 0 0;
+    margin: 0.25rem 0 0;
 }
 
 /* Space after the last heading lets the bottom exception reach the box. */
 .pg-scroll-end {
-  padding: 1.5rem 0.75rem;
-  color: var(--pg-text-muted);
-  font-size: 0.875rem;
+    padding: 1.5rem 0.75rem;
+    color: var(--pg-text-muted);
+    font-size: 0.875rem;
 }
 
 @media (max-width: 48rem) {
-  .pg-scroll {
-    grid-template-columns: 1fr;
-  }
+    .pg-scroll {
+        grid-template-columns: 1fr;
+    }
 }
