@@ -19,7 +19,7 @@
         "base-ui"
     ],
     "engines": {
-        "node": ">=24"
+        "node": ">=26"
     },
     "publishConfig": {
         "access": "public"
@@ -35,17 +35,17 @@
         "playground/*"
     ],
     "dependencies": {
-        "@base-ui/react": "^1.9.0",
-        "@base-ui/utils": "^0.5.0"
+        "@base-ui/react": "^1.10.0",
+        "@base-ui/utils": "^0.6.0"
     },
     "devDependencies": {
         "@types/bun": "latest",
-        "@types/node": "^26.6.5",
-        "@types/react": "^19.3.0",
+        "@types/node": "^26.6.12",
+        "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
         "happy-dom": "^21.0.4",
         "mitata": "^1.0.34",
-        "typescript": "7.0.2"
+        "typescript": "7.1.2"
     },
     "peerDependencies": {
         "@types/react": "^19",
